@@ -17,7 +17,7 @@ export default function ResumeDocument({ resume }: ResumeDocumentProps) {
   return (
     <article
       id="resume-document"
-      className="bg-white text-gray-900 mx-auto w-full max-w-[850px] p-8 md:p-14 shadow-xl border border-gray-200 print:border-none print:shadow-none print:p-0 print:max-w-none text-left select-text"
+      className="bg-white text-gray-900 mx-auto w-full max-w-[850px] p-8 md:p-14 shadow-xl print:border-none print:shadow-none print:p-0 print:max-w-none text-left select-text"
       style={{
         fontFamily:
           '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
@@ -164,7 +164,7 @@ export default function ResumeDocument({ resume }: ResumeDocumentProps) {
                   </span>
                 )}
               </div>
-              <ul className="list-disc list-outside ml-4 space-y-1 text-xs md:text-[12.5px] text-gray-800 leading-relaxed">
+              <ul className="list-disc list-outside ml-0 pl-4 space-y-1 text-xs md:text-[12.5px] text-gray-800 leading-relaxed">
                 {exp.bullets.map((bullet, bIdx) => (
                   <li key={bIdx}>{bullet}</li>
                 ))}
@@ -212,7 +212,7 @@ export default function ResumeDocument({ resume }: ResumeDocumentProps) {
                   {proj.technologies}
                 </p>
               )}
-              <ul className="list-disc list-outside ml-4 space-y-1 text-xs md:text-[12.5px] text-gray-800 leading-relaxed">
+              <ul className="list-disc list-outside ml-0 pl-4 space-y-1 text-xs md:text-[12.5px] text-gray-800 leading-relaxed">
                 {proj.bullets.map((bullet, bIdx) => (
                   <li key={bIdx}>{bullet}</li>
                 ))}
@@ -253,7 +253,7 @@ export default function ResumeDocument({ resume }: ResumeDocumentProps) {
           <h2 className="text-xs md:text-sm font-extrabold uppercase tracking-wider text-gray-900 border-b border-gray-900 pb-1 mb-2">
             Additional Information
           </h2>
-          <ul className="list-disc list-outside ml-4 space-y-1 text-xs md:text-[12.5px] text-gray-800 leading-relaxed">
+          <ul className="list-disc list-outside ml-0 pl-4 space-y-1 text-xs md:text-[12.5px] text-gray-800 leading-relaxed">
             {additionalInfo.map((info, idx) => (
               <li key={idx}>{info}</li>
             ))}
