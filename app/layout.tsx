@@ -3,7 +3,6 @@ import { ColorModeProvider } from "@/context/colorModeContext";
 import ScrollToProvider from "@/context/ScrollToProvider";
 import ScrollToTop from "@/hooks/ScrollToTop";
 import { Footer, Header } from "@/layouts";
-import FloatingContactButtons from "@/components/Button/FloatingContactButtons";
 import GoogleAnalytics from "@/components/Analytics/GoogleAnalytics";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
@@ -218,9 +217,6 @@ export default async function RootLayout({
               {children}
               <Footer />
             </div>
-
-            {/* Floating Phone and WhatsApp action buttons */}
-            <FloatingContactButtons />
           </ScrollToProvider>
         </ColorModeProvider>
       </body>

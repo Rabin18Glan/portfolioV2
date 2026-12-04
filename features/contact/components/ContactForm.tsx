@@ -1,117 +1,93 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useState } from "react";
-
-type Status = "idle" | "sending" | "success" | "error";
+import SendIcon from "@mui/icons-material/Send";
+import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
+import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
+import { useContactForm } from "../hooks/useContactForm";
+import ContactField from "./ContactField";
 
 function ContactForm() {
-  const [status, setStatus] = useState<Status>("idle");
-
-  const sendEmail = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const data = new FormData(form);
-
-    setStatus("sending");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: data.get("name"),
-          email: data.get("email"),
-          tel: data.get("tel"),
-          message: data.get("mes"),
-        }),
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(json.error || "Failed to send message.");
-      setStatus("success");
-      form.reset();
-    } catch {
-      setStatus("error");
-    }
-    setTimeout(() => setStatus("idle"), 5000);
-  };
-
-  const inputClass =
-    "w-full py-2 px-6 rounded-2xl bg-gray-50 dark:bg-dark-card/50 border border-gray-200 dark:border-dark-border focus:border-primary-600 focus:ring-2 focus:ring-primary-600/20 outline-none transition-all dark:text-white";
+  const { status, errorMessage, isSending, handleSubmit } = useContactForm();
 
   let submitButtonText = "Send Message";
-  if (status === "sending") {
+  if (isSending) {
     submitButtonText = "Sending…";
   }
 
   return (
-    <motion.form
-      initial={{ opacity: 0, scale: 0.9 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true }}
-      className="flex flex-col gap-5 w-full max-w-lg mx-auto bg-white/5 backdrop-blur-md p-8 rounded-3xl shadow-xl border border-gray-100 dark:border-dark-border"
-      onSubmit={sendEmail}
+    <form
+      onSubmit={handleSubmit}
+      className="flex w-full flex-col gap-5 lg:col-span-7"
     >
-      <motion.div initial={{ x: -20, opacity: 0 }} whileInView={{ x: 0, opacity: 1 }} transition={{ delay: 0.1 }}>
-        <input
-          type="text"
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <ContactField
+          id="contact-name"
           name="name"
-          placeholder="Your Name"
+          label="Name"
+          placeholder="Your full name"
           required
-          className={inputClass}
         />
-      </motion.div>
 
-      <motion.div initial={{ x: -20, opacity: 0 }} whileInView={{ x: 0, opacity: 1 }} transition={{ delay: 0.2 }}>
-        <input
-          type="email"
+        <ContactField
+          id="contact-email"
           name="email"
-          placeholder="Your Email"
+          type="email"
+          label="Email"
+          placeholder="you@example.com"
           required
-          className={inputClass}
         />
-      </motion.div>
+      </div>
 
-      <motion.div initial={{ x: -20, opacity: 0 }} whileInView={{ x: 0, opacity: 1 }} transition={{ delay: 0.3 }}>
-        <input
-          type="tel"
-          name="tel"
-          placeholder="Phone Number (Optional)"
-          className={inputClass}
-        />
-      </motion.div>
+      <ContactField
+        id="contact-tel"
+        name="tel"
+        type="tel"
+        label="Phone"
+        optionalNote="Optional"
+        placeholder="+977 98XXXXXXXX"
+      />
 
-      <motion.div initial={{ x: -20, opacity: 0 }} whileInView={{ x: 0, opacity: 1 }} transition={{ delay: 0.4 }}>
-        <textarea
-          name="mes"
-          placeholder="Write your message here..."
-          rows={4}
-          required
-          className={`${inputClass} resize-none`}
-        />
-      </motion.div>
+      <ContactField
+        id="contact-message"
+        name="mes"
+        label="Message"
+        placeholder="Tell me about your project, timeline, or question..."
+        multiline
+        rows={5}
+        required
+      />
 
-      <motion.button
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
-        type="submit"
-        disabled={status === "sending"}
-        className="w-full py-4 rounded-2xl bg-primary-600 text-white font-bold text-lg shadow-lg shadow-primary-600/30 hover:bg-primary-700 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
-      >
-        {submitButtonText}
-      </motion.button>
+      <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center">
+        <button
+          type="submit"
+          disabled={isSending}
+          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto cursor-pointer"
+        >
+          <span>{submitButtonText}</span>
+          <SendIcon aria-hidden="true" sx={{ fontSize: 16 }} />
+        </button>
 
-      {status === "success" && (
-        <p className="text-sm text-green-500 font-medium text-center">
-          Message sent successfully!
-        </p>
-      )}
+        {status === "success" && (
+          <p
+            role="status"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-600 dark:text-emerald-400"
+          >
+            <CheckCircleOutlineIcon aria-hidden="true" sx={{ fontSize: 18 }} />
+            <span>Message sent successfully!</span>
+          </p>
+        )}
 
-      {status === "error" && (
-        <p className="text-sm text-red-500 font-medium text-center">
-          Failed to send message. Please try again.
-        </p>
-      )}
-    </motion.form>
+        {status === "error" && (
+          <p
+            role="alert"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-red-600 dark:text-red-400"
+          >
+            <ErrorOutlineIcon aria-hidden="true" sx={{ fontSize: 18 }} />
+            <span>{errorMessage}</span>
+          </p>
+        )}
+      </div>
+    </form>
   );
 }
 

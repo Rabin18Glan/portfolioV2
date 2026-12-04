@@ -12,7 +12,7 @@ function AboutButtons() {
 
   return (
     <AnimationWrapper animationClass="animate-slide-in-up opacity-100">
-      <div className="flex gap-5 font-semibold">
+      <div className="flex flex-wrap gap-4 font-semibold">
         <FilledButton onClick={handleScrollTo("projects")} title="See Projects" />
         <StrokedButton onClick={() => router.push("/resume")} title="See Resume" />
       </div>

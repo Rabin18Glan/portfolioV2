@@ -1,14 +1,15 @@
-import { ReactNode } from "react"
+import type { ReactNode } from "react";
 
-function ContactContainer({ children }:{children:ReactNode}) {
-    return (
-        <div className="flex flex-col lg:flex-row gap-10 justify-center text-gray-900 dark:text-white">
-
-            {children}
-
-        </div>
-
-    )
+interface ContactContainerProps {
+  children: ReactNode;
 }
 
-export default ContactContainer
+function ContactContainer({ children }: ContactContainerProps) {
+  return (
+    <div className="grid w-full grid-cols-1 items-start gap-12 text-gray-900 lg:grid-cols-12 lg:gap-16 dark:text-white">
+      {children}
+    </div>
+  );
+}
+
+export default ContactContainer;

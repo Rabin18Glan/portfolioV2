@@ -13,7 +13,7 @@ export default function ProfileInfo({
   description = `"Join me on this digital odyssey, where creativity meets functionality, and every project is a testament to my commitment to excellence. Let's build something extraordinary together!"`,
 }: ProfileInfoProps) {
   return (
-    <div className="flex flex-col items-center md:items-start text-center md:text-left z-10 transition-all duration-300">
+    <div className="flex flex-1 min-w-0 flex-col items-center md:items-start text-center md:text-left z-10 transition-all duration-300">
       <p className="text-xl md:text-2xl font-bold text-primary-600 mb-2 uppercase tracking-widest">
         Hello, I&apos;m
       </p>
@@ -29,7 +29,7 @@ export default function ProfileInfo({
         </h2>
       </div>
 
-      <p className="text-base md:text-lg text-gray-600 dark:text-gray-400 max-w-xl mb-8 leading-relaxed font-normal">
+      <p className="text-base md:text-lg text-gray-600 dark:text-gray-400 max-w-2xl mb-8 leading-relaxed font-normal">
         {description}
       </p>
 

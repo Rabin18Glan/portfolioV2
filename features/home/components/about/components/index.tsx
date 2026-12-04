@@ -9,9 +9,12 @@ interface AboutProps {
 
 function About({ aboutData }: AboutProps) {
   return (
-    <PageWrapper id={"about"} title={aboutData?.title || "About Me"}>
-      <AboutMe body={aboutData?.body} />
-      <AboutButtons />
+    <PageWrapper
+      id="about"
+      title={aboutData?.title || "About Me"}
+      paddingClassName="pt-10 pb-20 md:pt-12 md:pb-24"
+    >
+      <AboutMe aboutData={aboutData} actions={<AboutButtons />} />
     </PageWrapper>
   );
 }

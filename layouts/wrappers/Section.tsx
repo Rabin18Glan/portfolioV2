@@ -5,6 +5,7 @@ interface SectionProps {
   id?: string;
   className?: string;
   containerClassName?: string;
+  paddingClassName?: string;
   showGlow?: boolean;
   fullHeight?: boolean;
   contentWidth?: "constrained" | "full";
@@ -15,12 +16,14 @@ export default function Section({
   id,
   className = "",
   containerClassName = "",
-  showGlow = false,
+  paddingClassName,
   fullHeight = false,
   contentWidth = "constrained",
 }: SectionProps) {
   let heightClass = "py-24 md:py-32";
-  if (fullHeight) {
+  if (paddingClassName) {
+    heightClass = paddingClassName;
+  } else if (fullHeight) {
     heightClass = "min-h-screen flex items-center";
   }
 
@@ -32,10 +35,8 @@ export default function Section({
   return (
     <section
       id={id}
-      className={`relative w-full overflow-hidden transition-colors duration-500 bg-white dark:bg-dark-bg ${heightClass} ${className}`}
+      className={`relative w-full scroll-mt-20 overflow-hidden transition-colors duration-500 bg-white dark:bg-dark-bg ${heightClass} ${className}`}
     >
-      
-
       <div className={`w-full transition-all duration-300 ${widthClass} ${containerClassName}`}>
         {children}
       </div>

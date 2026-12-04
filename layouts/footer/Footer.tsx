@@ -3,12 +3,49 @@
 import useScrollToContext from "../../context/useScrollToContext";
 import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
+import EmailIcon from "@mui/icons-material/Email";
+import PhoneIcon from "@mui/icons-material/Phone";
+import WhatsAppIcon from "@mui/icons-material/WhatsApp";
+import GitHubIcon from "@mui/icons-material/GitHub";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  GITHUB_URL,
+  WHATSAPP_URL,
+} from "@/lib/constants/contact";
+
+const FOOTER_SOCIAL_LINKS = [
+  {
+    label: "Email",
+    href: `mailto:${CONTACT_EMAIL}`,
+    external: false,
+    Icon: EmailIcon,
+  },
+  {
+    label: "Phone",
+    href: `tel:${CONTACT_PHONE}`,
+    external: false,
+    Icon: PhoneIcon,
+  },
+  {
+    label: "WhatsApp",
+    href: WHATSAPP_URL,
+    external: true,
+    Icon: WhatsAppIcon,
+  },
+  {
+    label: "GitHub",
+    href: GITHUB_URL,
+    external: true,
+    Icon: GitHubIcon,
+  },
+];
 
 export default function Footer() {
   const pathname = usePathname();
   const { handleScrollTo } = useScrollToContext();
 
-  if (pathname === "/chat" || pathname === "/resume") {
+  if (pathname === "/resume") {
     return null;
   }
 
@@ -30,33 +67,30 @@ export default function Footer() {
               Crafting high-performance digital experiences with a focus on clean architecture,
               scalability, and user-centric design. Let&apos;s build the future together.
             </p>
-            <div className="flex gap-4 pt-4">
-              <motion.a
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-                href="mailto:robinjsl321@gmail.com"
-                className="w-12 h-12 rounded-2xl bg-primary-50 dark:bg-primary-900/20 text-primary-600 flex items-center justify-center hover:bg-primary-600 hover:text-white transition-all duration-300 shadow-sm"
-              >
-                <span className="material-icons text-2xl">email</span>
-              </motion.a>
-              <motion.a
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-                href="tel:+9779840469397"
-                className="w-12 h-12 rounded-2xl bg-primary-50 dark:bg-primary-900/20 text-primary-600 flex items-center justify-center hover:bg-primary-600 hover:text-white transition-all duration-300 shadow-sm"
-              >
-                <span className="material-icons text-2xl">phone</span>
-              </motion.a>
-              <motion.a
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-                href="https://github.com/Rabin18Glan"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-12 h-12 rounded-2xl bg-primary-50 dark:bg-primary-900/20 text-primary-600 flex items-center justify-center hover:bg-primary-600 hover:text-white transition-all duration-300 shadow-sm"
-              >
-                <span className="material-icons text-2xl">code</span>
-              </motion.a>
+            <div className="flex items-center gap-5 pt-2">
+              {FOOTER_SOCIAL_LINKS.map(({ label, href, external, Icon }) => {
+                let target: string | undefined;
+                let rel: string | undefined;
+                if (external) {
+                  target = "_blank";
+                  rel = "noopener noreferrer";
+                }
+
+                return (
+                  <motion.a
+                    key={label}
+                    whileHover={{ scale: 1.12 }}
+                    whileTap={{ scale: 0.92 }}
+                    href={href}
+                    target={target}
+                    rel={rel}
+                    aria-label={label}
+                    className="inline-flex size-6 items-center justify-center text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors duration-200"
+                  >
+                    <Icon aria-hidden="true" sx={{ fontSize: 20 }} />
+                  </motion.a>
+                );
+              })}
             </div>
           </div>
 

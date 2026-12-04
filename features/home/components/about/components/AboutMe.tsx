@@ -1,54 +1,44 @@
+import type { ReactNode } from "react";
 import { AnimationWrapper } from "@/layouts/wrappers";
+import type { AboutData } from "@/lib/data/cached-queries";
+import { parseAboutResume } from "../utils/aboutParser";
+import AboutResumeSection from "./AboutResumeSection";
+import AboutTagList from "./AboutTagList";
 
 interface AboutMeProps {
-  body?: string;
+  aboutData?: AboutData | null;
+  actions?: ReactNode;
 }
 
-const DEFAULT_PARAGRAPHS = [
-  "I'm a developer studying Computer Science and IT, blending tech expertise with a musical touch for a harmonious approach to problem-solving.",
-  "Join me on this epic quest through the binary jungles and digital dungeons!",
-];
-
-function AboutContent({ body }: AboutMeProps) {
-  const paragraphs = body
-    ? body
-        .split("\n\n")
-        .map((p) => p.trim())
-        .filter(Boolean)
-    : DEFAULT_PARAGRAPHS;
+export default function AboutMe({ aboutData, actions }: AboutMeProps) {
+  const { paragraphs, topSkills, interests } = parseAboutResume(aboutData);
 
   return (
-    <>
-      {paragraphs.map((para, index) => {
-        const isLast = index === paragraphs.length - 1 && paragraphs.length > 1;
+    <AnimationWrapper
+      animationClass="ease-in-out opacity-100"
+      className="w-full text-left"
+    >
+      <div className="grid w-full grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="space-y-10 lg:col-span-5">
+          <AboutResumeSection title="Top Skills">
+            <AboutTagList items={topSkills} />
+          </AboutResumeSection>
 
-        if (isLast) {
-          return (
-            <AnimationWrapper
-              key={index}
-              animationClass="animate-slide-in-up opacity-100"
-              className="px-10"
-            >
-              <p className="font-bold font-cursive text-gray-900 dark:text-gray-100">
-                {para}
-              </p>
-            </AnimationWrapper>
-          );
-        }
+          <AboutResumeSection title="Interests">
+            <AboutTagList items={interests} />
+          </AboutResumeSection>
+        </div>
 
-        return (
-          <AnimationWrapper
-            key={index}
-            animationClass="ease-in-out opacity-100"
-          >
-            <p className="font-semibold text-gray-900 dark:text-gray-100">
-              {para}
-            </p>
-          </AnimationWrapper>
-        );
-      })}
-    </>
+        <div className="flex flex-col justify-between gap-8 lg:col-span-7">
+          <div className="space-y-4 text-base leading-relaxed text-gray-800 dark:text-gray-200">
+            {paragraphs.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
+          </div>
+
+          {actions && <div className="pt-2">{actions}</div>}
+        </div>
+      </div>
+    </AnimationWrapper>
   );
 }
-
-export default AboutContent;

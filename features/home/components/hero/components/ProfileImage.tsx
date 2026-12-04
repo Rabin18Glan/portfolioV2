@@ -1,4 +1,5 @@
 import Image from "next/image";
+import styles from "./ProfileImage.module.css";
 
 interface ProfileImageProps {
   imageUrl?: string;
@@ -12,26 +13,25 @@ export default function ProfileImage({ imageUrl }: ProfileImageProps) {
   const profileSrc = imageUrl || FALLBACK_PROFILE;
 
   return (
-    <div className="relative z-20 flex-shrink-0 transition-transform duration-500 hover:scale-[1.02]">
-      {/* Decorative Outer Rings */}
-      <div className="relative p-3 rounded-full border border-primary-500/10 dark:border-primary-500/5">
-        <div className="relative p-3 rounded-full border border-primary-500/20 dark:border-primary-500/10">
-          <div className="relative p-2 rounded-full border-4 border-primary-500 shadow-[0_0_20px_rgba(139,92,246,0.3)]">
-            {/* Main Image Container */}
-            <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-[400px] lg:h-[400px] rounded-full overflow-hidden shadow-2xl">
-              <Image
-                alt="Rabin Glan"
-                src={profileSrc}
-                fill
-                priority
-                sizes="(max-width: 768px) 256px, (max-width: 1024px) 320px, 400px"
-                className="object-cover object-top bg-gray-50 dark:bg-dark-card"
-              />
-              {/* Soft Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-primary-500/20 to-transparent mix-blend-overlay"></div>
-            </div>
-          </div>
-        </div>
+    <div className="group relative z-20 flex-shrink-0">
+      {/* Center-to-outer soft gray studio backdrop blending into white/dark background */}
+      <div
+        aria-hidden="true"
+        className={`${styles.studioShade} pointer-events-none absolute -inset-12`}
+      />
+
+      {/* Frameless transparent cutout portrait with soft bottom dissolve */}
+      <div
+        className={`${styles.bottomFade} relative h-80 w-64 overflow-hidden sm:h-[360px] sm:w-72 md:h-[400px] md:w-80 lg:h-[450px] lg:w-[360px]`}
+      >
+        <Image
+          alt="Rabin Glan"
+          src={profileSrc}
+          fill
+          priority
+          sizes="(max-width: 640px) 256px, (max-width: 768px) 288px, (max-width: 1024px) 320px, 360px"
+          className="object-cover object-top origin-top scale-[1.12] transition-transform duration-700 ease-out group-hover:scale-[1.16]"
+        />
       </div>
     </div>
   );

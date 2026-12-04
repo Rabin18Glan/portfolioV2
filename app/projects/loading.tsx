@@ -1,48 +1,58 @@
 export default function ProjectsLoading() {
-  const tabsPlaceholder = ["All", "Professional", "Personal"];
-  const cardsPlaceholder = [1, 2, 3, 4, 5, 6];
+  const sectionsPlaceholder = [0, 1, 2];
 
   return (
-    <div className="flex flex-col gap-10 w-full max-w-7xl mx-auto px-4">
-      {/* Tabs placeholder */}
-      <div className="flex justify-center px-4">
-        <div className="flex flex-wrap justify-center gap-1.5 p-1 bg-gray-100 dark:bg-dark-card/90 rounded-2xl border border-gray-200/80 dark:border-dark-border animate-pulse">
-          {tabsPlaceholder.map((tab) => (
-            <div
-              key={tab}
-              className="px-5 py-2 rounded-xl text-xs font-bold text-transparent bg-gray-200 dark:bg-gray-700/50"
-            >
-              {tab}
-            </div>
-          ))}
-        </div>
+    <div className="flex w-full flex-col animate-pulse">
+      {/* Top toolbar placeholder */}
+      <div className="flex w-full items-center justify-between border-b border-gray-200/80 pb-5 dark:border-dark-border">
+        <div className="h-5 w-28 rounded bg-gray-200 dark:bg-gray-700/50" />
+        <div className="h-10 w-10 rounded-xl bg-gray-200 dark:bg-gray-700/50" />
       </div>
 
-      {/* Cards grid placeholder */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-12">
-        {cardsPlaceholder.map((id) => (
-          <div
-            key={id}
-            className="relative w-full rounded-3xl p-px bg-gradient-to-br from-gray-200/60 via-gray-100 to-gray-200/50 dark:from-dark-border dark:via-dark-card dark:to-dark-border shadow-md"
-          >
-            <div className="relative flex flex-col bg-white dark:bg-dark-card/90 rounded-[calc(1.5rem-1px)] border border-gray-100 dark:border-dark-border overflow-hidden h-full animate-pulse">
-              <div className="w-full aspect-[4/3] bg-gray-200 dark:bg-gray-700/50" />
-              <div className="p-7 flex flex-col gap-3 flex-grow">
-                <div className="h-6 w-3/4 bg-gray-200 dark:bg-gray-700/60 rounded-md" />
-                <div className="h-3 w-1/3 bg-gray-200 dark:bg-gray-700/40 rounded" />
-                <div className="space-y-1.5 py-1">
-                  <div className="h-3 w-full bg-gray-200 dark:bg-gray-700/40 rounded" />
-                  <div className="h-3 w-4/5 bg-gray-200 dark:bg-gray-700/40 rounded" />
+      {/* Alternating project section placeholders */}
+      <div className="divide-y divide-gray-200/80 dark:divide-dark-border">
+        {sectionsPlaceholder.map((index) => {
+          const isImageRight = index % 2 === 1;
+          let sectionPaddingClass = "py-14 md:py-20";
+          if (index === 0) {
+            sectionPaddingClass = "pt-8 pb-14 md:pt-12 md:pb-20";
+          }
+
+          let mediaOrderClass = "lg:order-1";
+          let detailsOrderClass = "lg:order-2";
+          if (isImageRight) {
+            mediaOrderClass = "lg:order-2";
+            detailsOrderClass = "lg:order-1";
+          }
+
+          return (
+            <div
+              key={index}
+              className={`grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14 ${sectionPaddingClass}`}
+            >
+              <div className={`lg:col-span-6 ${mediaOrderClass}`}>
+                <div className="aspect-[16/10] w-full rounded-2xl bg-gray-200 dark:bg-gray-700/50" />
+              </div>
+
+              <div
+                className={`flex flex-col gap-5 lg:col-span-6 ${detailsOrderClass}`}
+              >
+                <div className="h-3.5 w-44 rounded bg-gray-200 dark:bg-gray-700/50" />
+                <div className="h-8 w-3/4 rounded-md bg-gray-200 dark:bg-gray-700/60" />
+                <div className="space-y-2">
+                  <div className="h-4 w-full rounded bg-gray-200 dark:bg-gray-700/40" />
+                  <div className="h-4 w-5/6 rounded bg-gray-200 dark:bg-gray-700/40" />
                 </div>
-                <div className="flex flex-wrap gap-1.5 mt-auto pt-2">
-                  <div className="h-4 w-14 bg-gray-200 dark:bg-gray-700/40 rounded" />
-                  <div className="h-4 w-12 bg-gray-200 dark:bg-gray-700/40 rounded" />
-                  <div className="h-4 w-14 bg-gray-200 dark:bg-gray-700/40 rounded" />
+                <div className="flex flex-wrap gap-2 pt-1">
+                  <div className="h-6 w-16 rounded-lg bg-gray-200 dark:bg-gray-700/40" />
+                  <div className="h-6 w-20 rounded-lg bg-gray-200 dark:bg-gray-700/40" />
+                  <div className="h-6 w-14 rounded-lg bg-gray-200 dark:bg-gray-700/40" />
                 </div>
+                <div className="h-10 w-32 rounded-xl bg-gray-200 dark:bg-gray-700/50" />
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

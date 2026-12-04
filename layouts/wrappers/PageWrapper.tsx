@@ -8,6 +8,7 @@ interface PageWrapperProps {
   id: string;
   title: string;
   className?: string;
+  paddingClassName?: string;
   contentWidth?: "constrained" | "full";
 }
 
@@ -16,6 +17,7 @@ function PageWrapper({
   id,
   title,
   className = "",
+  paddingClassName,
   contentWidth = "constrained",
 }: PageWrapperProps) {
   let headingLevel: "h1" | "h2" = "h2";
@@ -27,6 +29,7 @@ function PageWrapper({
     <Section
       id={id}
       className={className}
+      paddingClassName={paddingClassName}
       contentWidth={contentWidth}
       containerClassName="flex flex-col items-center gap-16"
     >

@@ -1,13 +1,12 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
+import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import ChangeModeButton from "@/components/Button/ChangeModeButton";
 import { pageList } from "@/app/pageList";
 import useScrollToContext from "@/context/useScrollToContext";
-import Title from "@/components/Title";
-import { Chat } from "@mui/icons-material";
+import { WHATSAPP_URL } from "@/lib/constants/contact";
 
 export default function Header() {
   const pathname = usePathname();
@@ -23,7 +22,7 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  if (pathname === "/chat" || pathname === "/resume") {
+  if (pathname === "/resume") {
     return null;
   }
 
@@ -36,7 +35,7 @@ export default function Header() {
 
   let headerBgClass = "bg-transparent py-4";
   if (isScrolled) {
-    headerBgClass = "bg-white/80 dark:bg-dark-bg/80 backdrop-blur-md shadow-lg py-2";
+    headerBgClass = "bg-white dark:bg-dark-bg shadow-lg py-2";
   }
 
   return (
@@ -61,48 +60,58 @@ export default function Header() {
             .map((page) => {
               const isActive = checkIsActive(page);
 
+              let textColorClass =
+                "text-gray-700 dark:text-gray-200 group-hover:text-primary-600 dark:group-hover:text-primary-400";
               let filledPillClass =
-                "w-0 opacity-0 group-hover:w-6 group-hover:opacity-100 transition-all duration-300";
+                "w-0 opacity-0 group-hover:w-5 group-hover:opacity-100 transition-all duration-300";
               let outlinedPillClass =
-                "w-0 opacity-0 group-hover:w-4 group-hover:opacity-100 transition-all duration-300 delay-75";
+                "w-0 opacity-0 group-hover:w-3 group-hover:opacity-100 transition-all duration-300 delay-75";
 
               if (isActive) {
+                textColorClass = "text-primary-600 dark:text-primary-400";
                 filledPillClass =
-                  "w-6 opacity-100 group-hover:w-8 transition-all duration-300";
+                  "w-5 opacity-100 group-hover:w-7 transition-all duration-300";
                 outlinedPillClass =
-                  "w-4 opacity-100 group-hover:w-6 transition-all duration-300";
+                  "w-3 opacity-100 group-hover:w-5 transition-all duration-300";
               }
 
               return (
                 <button
                   key={page.id}
                   onClick={handleScrollTo(page.page)}
-                  className="hover:scale-105 transition-transform inline-flex flex-col items-start group px-2 py-1 cursor-pointer"
+                  className="inline-flex flex-col items-start group px-1.5 py-1 cursor-pointer"
                 >
-                  <Title title={page.title} fontSize="1.5rem" />
                   <span
-                    className="flex items-center gap-0.5 mt-1 h-1.5"
+                    className={`text-lg font-semibold tracking-tight transition-colors duration-200 ${textColorClass}`}
+                  >
+                    {page.title}
+                  </span>
+                  <span
+                    className="flex items-center gap-0.5 mt-1 h-1"
                     aria-hidden="true"
                   >
                     <span
-                      className={`h-1.5 rounded-full bg-primary-600 shadow-[0_0_8px_rgba(27,41,58,0.25)] dark:shadow-[0_0_10px_rgba(200,162,75,0.35)] ${filledPillClass}`}
+                      className={`h-1 rounded-full bg-primary-600 shadow-[0_0_8px_rgba(27,41,58,0.25)] dark:shadow-[0_0_10px_rgba(200,162,75,0.35)] ${filledPillClass}`}
                     />
                     <span
-                      className={`h-1.5 rounded-full border border-primary-600 bg-transparent ${outlinedPillClass}`}
+                      className={`h-1 rounded-full border border-primary-600 bg-transparent ${outlinedPillClass}`}
                     />
                   </span>
                 </button>
               );
             })}
 
-          {/* Start Conversation CTA Button */}
-          <Link
-            href="/chat"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-semibold bg-primary-600 text-white hover:bg-primary-700 shadow-sm transition-all cursor-pointer"
+          {/* WhatsApp CTA Button */}
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Connect on WhatsApp"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[15px] font-semibold bg-primary-600 text-white hover:bg-primary-700 shadow-sm transition-all cursor-pointer"
           >
-            <Chat />
-            <span>Start Conversation</span>
-          </Link>
+            <WhatsAppIcon aria-hidden="true" fontSize="small" />
+            <span>WhatsApp</span>
+          </a>
         </nav>
 
         {/* Mobile Menu Button & Mode Toggle */}
@@ -154,9 +163,11 @@ export default function Header() {
               .map((page) => {
                 const isActive = checkIsActive(page);
 
-                let mobileActiveClass = "hover:bg-gray-50 dark:hover:bg-dark-card/50";
+                let mobileActiveClass =
+                  "text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-dark-card/50";
                 if (isActive) {
-                  mobileActiveClass = "bg-primary-50 dark:bg-primary-950/40 font-bold";
+                  mobileActiveClass =
+                    "bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 font-bold";
                 }
 
                 return (
@@ -166,14 +177,14 @@ export default function Header() {
                       handleScrollTo(page.page)(e);
                       setMobileMenuOpen(false);
                     }}
-                    className={`block w-full text-left px-3 py-3 rounded-xl transition-all cursor-pointer ${mobileActiveClass}`}
+                    className={`block w-full text-left px-3 py-2.5 rounded-xl text-lg font-semibold transition-all cursor-pointer ${mobileActiveClass}`}
                   >
                     <div className="inline-flex flex-col items-start">
-                      <Title title={page.title} fontSize="1.5rem" />
+                      <span>{page.title}</span>
                       {isActive && (
-                        <span className="flex items-center gap-1 mt-1.5" aria-hidden="true">
-                          <span className="w-6 h-1.5 rounded-full bg-primary-600 shadow-sm" />
-                          <span className="w-4 h-1.5 rounded-full border border-primary-600 bg-transparent" />
+                        <span className="flex items-center gap-1 mt-1" aria-hidden="true">
+                          <span className="w-5 h-1 rounded-full bg-primary-600 shadow-sm" />
+                          <span className="w-3 h-1 rounded-full border border-primary-600 bg-transparent" />
                         </span>
                       )}
                     </div>
@@ -181,14 +192,16 @@ export default function Header() {
                 );
               })}
 
-            <Link
-              href="/chat"
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-lg text-xs font-semibold bg-primary-600 text-white hover:bg-primary-700 shadow-xs transition-colors cursor-pointer"
+              className="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-lg text-sm font-semibold bg-primary-600 text-white hover:bg-primary-700 shadow-xs transition-colors cursor-pointer"
             >
-              <Chat />
-              <span>Start Conversation</span>
-            </Link>
+              <WhatsAppIcon aria-hidden="true" fontSize="small" />
+              <span>WhatsApp</span>
+            </a>
           </div>
         </div>
       )}

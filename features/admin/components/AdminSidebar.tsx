@@ -7,7 +7,6 @@ import { RESOURCES } from "@/features/admin/config";
 import { createClient } from "@/utils/supabase/client";
 import { RESOURCE_ICONS } from "@/features/admin/icons";
 import DashboardIcon from "@mui/icons-material/Dashboard";
-import ForumIcon from "@mui/icons-material/Forum";
 import CloseIcon from "@mui/icons-material/Close";
 import LogoutIcon from "@mui/icons-material/Logout";
 
@@ -20,15 +19,16 @@ interface SidebarLinkProps {
 }
 
 function SidebarLink({ href, active, icon, label, onClick }: SidebarLinkProps) {
+  let stateClass = "text-gray-400 hover:text-white hover:bg-gray-800";
+  if (active) {
+    stateClass = "bg-primary-600 text-white shadow-lg shadow-primary-600/30";
+  }
+
   return (
     <Link
       href={href}
       onClick={onClick}
-      className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-        active
-          ? "bg-primary-600 text-white shadow-lg shadow-primary-600/30"
-          : "text-gray-400 hover:text-white hover:bg-gray-800"
-      }`}
+      className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${stateClass}`}
     >
       {icon}
       <span>{label}</span>
@@ -53,6 +53,11 @@ export default function AdminSidebar({
     router.refresh();
   };
 
+  let asidePositionClass = "-translate-x-full";
+  if (open) {
+    asidePositionClass = "translate-x-0";
+  }
+
   return (
     <>
       {/* Mobile backdrop */}
@@ -64,9 +69,7 @@ export default function AdminSidebar({
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 bg-gray-900 text-gray-300 flex flex-col transform transition-transform duration-200 lg:translate-x-0 ${
-          open ? "translate-x-0" : "-translate-x-full"
-        }`}
+        className={`fixed inset-y-0 left-0 z-40 w-64 bg-gray-900 text-gray-300 flex flex-col transform transition-transform duration-200 lg:translate-x-0 ${asidePositionClass}`}
       >
         {/* Brand */}
         <div className="flex items-center justify-between h-16 px-5 border-b border-gray-800">
@@ -92,13 +95,6 @@ export default function AdminSidebar({
             active={pathname === "/admin"}
             icon={<DashboardIcon fontSize="small" />}
             label="Dashboard"
-            onClick={onClose}
-          />
-          <SidebarLink
-            href="/admin/chat"
-            active={pathname.startsWith("/admin/chat")}
-            icon={<ForumIcon fontSize="small" />}
-            label="Live Chat"
             onClick={onClose}
           />
           {RESOURCES.map((r) => {
