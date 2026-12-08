@@ -18,7 +18,7 @@ export default function ResumeView({ resume }: ResumeViewProps) {
     try {
       setDownloading(true);
       setErrorMessage(null);
-      await downloadResumePdf("resume-document", "Rabin_Glan.pdf");
+      await downloadResumePdf(resume, "Rabin_Glan.pdf");
     } catch (err) {
       console.error("Failed to generate resume PDF:", err);
       setErrorMessage(
